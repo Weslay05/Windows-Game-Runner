@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Windows Game Executor v3.0.0
+# Windows Game Executor v3.0.1
 # WinePrefix is in Specified path as filename of script
 # The executable run is the Filename without .sh
 
@@ -13,6 +13,9 @@ ScNAME=$(basename "${BASH_SOURCE[0]%.sh}")
 export COMPABILITY_TOOLS_PATH="/media/SanDisk-btrfs/Volume/Games/.compatibilitytools.d"
 export WINEPREFIX_DIR="/media/SanDisk-btrfs/Volume/Games/wine-prefix"
 
+# ---------------------------
+
+#export PATH="$COMPABILITY_TOOLS_PATH/.custom-bins/":$PATH
 
 # ---------------------------
 
@@ -106,7 +109,9 @@ fi
 if [ $RENDER_MODE = "HDR" ]; then
 	echo "--- ENABLING DXVK HDR ---";
 	export DXVK_HDR=1;
+
 elif [ $RENDER_MODE = "LOW_LATENCY" ]; then
+
 	if [ $GPU_TYPE = "NVIDIA" ]; then # DXVK Low Latency fork Nvidia
 		echo "--- Enabling NVIDIA Reflex DXVK ---";
 		export DXVK_NVAPI_VKREFLEX=1;
@@ -114,6 +119,7 @@ elif [ $RENDER_MODE = "LOW_LATENCY" ]; then
 		echo "--- Enabling Standard LOW_LATENCY DXVK ---";
 		export PROTON_DXVK_LOWLATENCY=1; # DXVK Low Latency fork
 	fi
+
 elif [ $RENDER_MODE = "LEGACY" ]; then
 	echo "--- ENABLING LEGACY support (DirectX 7 or lower) ---";
 	export PROTON_D7VK_DDRAW=1; # DirectX 7 or lower support
@@ -177,11 +183,11 @@ export DXVK_LOG_LEVEL=error
 #export PROTON_BATTLEYE_RUNTIME="$HOME/.local/share/lutris/runtime/battleye_runtime" # Battleye AntiCheat Support
 #export PROTON_EAC_RUNTIME="$HOME/.local/share/lutris/runtime/eac_runtime"           # Easy AntiCheat Support
 
-if [ $RENDER_MODE = "HDR" ]; then echo "!!! MODE: HDR + WAYLAND !!!"; fi
-if [ $RENDER_MODE = "LOW_LATENCY" ]; then echo "!!! MODE: LOW_LATENCY + WAYLAND !!!"; fi
-if [ $RENDER_MODE = "DEFAULT" ]; then echo "!!! MODE: WAYLAND / Custom-DXVK: disabled !!!"; fi
-if [ $RENDER_MODE = "SAFE/X11" ]; then echo "!!! MODE: X11 !!!"; fi
-if [ $RENDER_MODE = "LEGACY" ]; then echo "!!! MODE: LEGACY + X11 / DirectX 7 or lower: supported !!!"; fi
+[ $RENDER_MODE = "HDR" ] && echo "!!! MODE: HDR + WAYLAND !!!"
+[ $RENDER_MODE = "LOW_LATENCY" ] && echo "!!! MODE: LOW_LATENCY + WAYLAND !!!"
+[ $RENDER_MODE = "DEFAULT" ] && echo "!!! MODE: WAYLAND / Custom-DXVK: disabled !!!"
+[ $RENDER_MODE = "SAFE/X11" ] && echo "!!! MODE: X11 !!!"
+[ $RENDER_MODE = "LEGACY" ] && echo "!!! MODE: LEGACY + X11 / DirectX 7 or lower: supported !!!"
 
 echo "";
 echo "Starting: ($GAME_PATH)"
