@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Windows Game Executor v3.1.2
+# Windows Game Executor v3.1.3
 # WinePrefix is in Specified path as filename of script.
 # The executable run is the Filename without .sh.
 # You can also use suffixes like 'game.exe__modded.sh' "game.bat__modded.sh" works too.
@@ -15,7 +15,7 @@ export WINEPREFIX_DIR="/media/SanDisk-btrfs/Volume/Games/wine-prefix"
 # Critical ENV stuff
 
 ScDIR=$(dirname "${BASH_SOURCE[0]}")
-ScNAME=$(basename "${BASH_SOURCE[0]%%__*.sh}") # Optional for custom suffixes like "game.exe-modded.sh" which only gets game.exe
+ScNAME=$(basename "${BASH_SOURCE[0]%%__*}") && ScNAME="${ScNAME%*.sh}" # Optional for custom suffixes like "game.exe-modded.sh" which only gets game.exe
 #ScNAME=$(basename "${BASH_SOURCE[0]%.sh}") # Old one: if the new causes problems
 
 #export PATH="$COMPABILITY_TOOLS_PATH/.custom-bins/":$PATH
