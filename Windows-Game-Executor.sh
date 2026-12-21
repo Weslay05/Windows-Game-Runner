@@ -1,19 +1,22 @@
 #!/usr/bin/env bash
-# Windows Game Executor v3.0.1
+# Windows Game Executor v3.1.0
 # WinePrefix is in Specified path as filename of script
 # The executable run is the Filename without .sh
-
-ScDIR=$(dirname "${BASH_SOURCE[0]}")
-ScNAME=$(basename "${BASH_SOURCE[0]%.sh}")
+# You can also use suffixes like game.exe-modded.sh game.bat-modded.sh works too: but umu needs bins
 
 # -----------------
 # --- IMPORTANT ---
 # -----------------
 
+# General Tool Paths
 export COMPABILITY_TOOLS_PATH="/media/SanDisk-btrfs/Volume/Games/.compatibilitytools.d"
 export WINEPREFIX_DIR="/media/SanDisk-btrfs/Volume/Games/wine-prefix"
 
-# ---------------------------
+# Critical ENV stuff
+
+ScDIR=$(dirname "${BASH_SOURCE[0]}")
+ScNAME=$(basename "${BASH_SOURCE[0]%-*.sh}") # Optional for custom suffixes like "game.exe-modded.sh" which only gets game.exe
+#ScNAME=$(basename "${BASH_SOURCE[0]%.sh}") # Old one: if the new causes problems
 
 #export PATH="$COMPABILITY_TOOLS_PATH/.custom-bins/":$PATH
 
