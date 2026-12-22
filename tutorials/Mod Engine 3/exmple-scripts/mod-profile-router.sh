@@ -3,7 +3,8 @@
 
 # --- Important Variables ---
 
-PROFILES_DIR="./mod-profiles"
+BASH_DIR=${BASH_SOURCE[0]%/*}
+PROFILES_DIR="$BASH_DIR/mod-profiles"
 INFO_LEVEL="debug" # [ "release", "debug" ]
 
 available_profiles=( "test/default.me3" "" )
