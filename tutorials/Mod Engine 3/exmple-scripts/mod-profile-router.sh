@@ -48,4 +48,4 @@ done
 
 
 # --- Execute Scripts ---
-[ "$FOUND_GENERIC" != "false" ] && echo "✅ Starting profile ( $FOUND_GENERIC )..." && exec "$PROFILES_DIR/01-generic-launcher.sh" "$FOUND_GENERIC"
+[ "$FOUND_GENERIC" != "false" ] && echo "✅ Starting profile ( $FOUND_GENERIC )..." && exec "$PROFILES_DIR/game.exe__launcher.sh" "$FOUND_GENERIC"

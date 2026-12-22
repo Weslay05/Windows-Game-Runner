@@ -110,27 +110,29 @@ game-root-folder
 ├── mod-profile-router.sh
 └── mod-profiles
     ├── chill
-    │   ├── any-mod
-    │   │   ├── mod.dll
-    │   │   └── other-files.ini
-    │   ├── default.me3
-    │   ├── other-mod
-    │   │   ├── mod.dll
-    │   │   └── other-files.ini
-    │   ├── start.bat
-    │   └── testing.me3
-    ├── generic-launcher.sh
-    ├── special1-launcher.sh
-    ├── special2-launcher.sh
+    │   ├── any-mod
+    │   │   ├── mod.dll
+    │   │   └── other-files.ini
+    │   ├── default.me3
+    │   ├── other-mod
+    │   │   ├── mod.dll
+    │   │   └── other-files.ini
+    │   ├── start.bat
+    │   └── testing.me3
+    ├── game.exe__generic-launcher.sh
+    ├── game.exe__special1-launcher.sh
+    ├── game.exe__special2-launcher.sh
     └── test
         ├── any-mod
-        │   ├── mod.dll
-        │   └── other-files.ini
+        │   ├── mod.dll
+        │   └── other-files.ini
         ├── default.me3
         ├── fast-version.me3
         ├── start.bat
         └── testing.me3
 ```
+
+For the launcher, everything before __ is just used as name for the **WINEPREFIX**
 
 - At least **for** the **generic launcher**, the **file in the profiles-dir has to be named `start.bat`**.
 - `start.bat` contains the **relative path** to the **game.exe**.
@@ -144,5 +146,5 @@ All 3 can be used in this way:
 ### When to change the "advanced" examples?
 
 - **other game executable**: change `start.bat`.
-- **other mod loader**: change `start.bat` and `launcher.sh` (*custom bin folders*)
+- **other mod loader**: change `start.bat` and `game.exe__launcher.sh` (*custom bin folders*)
 - **New generic profile added**: add it to the list of `mod-profile-router.sh`.
